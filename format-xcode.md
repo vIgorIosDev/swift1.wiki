@@ -1,0 +1,1 @@
+В Xcode 4 он был перемещен в команду Editor > Structure > Re-Indent (и имеет ярлык по умолчанию CTRL + I).
