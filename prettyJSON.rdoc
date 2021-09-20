@@ -1,0 +1,35 @@
+
+//в отдельном файле
+import Foundation
+
+extension Data {
+    var prettyJSON: NSString? {
+        guard let object = try? JSONSerialization.jsonObject(with: self, options: []),
+              let data = try? JSONSerialization.data(withJSONObject: object, options: [.prettyPrinted]),
+              let prettyPrintedString = NSString(data: data, encoding: String.Encoding.utf8.rawValue) else { return nil }
+        
+        return prettyPrintedString
+    }
+}
+
+//вызов в модуле получения json
+import Foundation
+import Alamofire
+
+class NetworkSevice {
+    
+    init(){}
+    public func sendRequest(){
+        let baseUrl = UrlAndResourses.instance.ahoCheckListServer
+        let path = UrlAndResourses.instance.getUsersList
+        let url = "\(baseUrl)\(path)"
+        AF.request(url, method: .get).authenticate(username: Authentication.instanse.login1c,
+                                                   password: Authentication.instanse.password1c).responseJSON{ response in
+            // print(response.request)
+            print(response.result)
+            print(response.data?.prettyJSON)
+            // print(response.result)
+        }
+        
+    }
+}
